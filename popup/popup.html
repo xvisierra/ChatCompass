@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChatCompass</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="pp-header">
+    <div class="pp-title">ChatCompass</div>
+    <button id="togglePanelBtn" class="pp-btn pp-btn-primary" type="button">Toggle Panel</button>
+  </header>
+
+  <section class="pp-stats">
+    <div class="pp-stat">
+      <span id="chatCount" class="pp-stat-val">0</span>
+      <span class="pp-stat-lbl">Saved Chats</span>
+    </div>
+    <div class="pp-stat">
+      <span id="folderCount" class="pp-stat-val">0</span>
+      <span class="pp-stat-lbl">Folders</span>
+    </div>
+  </section>
+
+  <section class="pp-search-wrap">
+    <input id="quickSearch" class="pp-input" type="search" placeholder="Search saved chats...">
+  </section>
+
+  <main id="chatList" class="pp-list"></main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "ChatCompass – AI Chat Navigator & Exporter",
+  "version": "1.0.0",
+  "description": "Navigate prompts, organize chats into folders, and export Markdown, JSON, and PDF across ChatGPT, Gemini, and Claude.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "src/storage.js",
+        "src/adapters/base.js",
+        "src/adapters/chatgpt.js",
+        "src/adapters/gemini.js",
+        "src/adapters/claude.js",
+        "src/adapters/index.js",
+        "src/exporter.js",
+        "src/ui/styles.js",
+        "src/ui/widget.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
